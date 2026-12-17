@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Product Inventory System</title>
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+</head>
+<body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+  <header class="navbar border-bottom bg-body px-3">
+    <div class="container">
+      <span class="navbar-brand fw-semibold mb-0">Product Inventory System</span>
+      <button id="themeToggleBtn" type="button" class="btn btn-outline-secondary btn-sm">
+        <span id="themeToggleLabel">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
+    <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+      <div class="card shadow-sm border">
+        <div class="card-body p-4">
+          <div class="text-center mb-4">
+            <h1 class="h4 fw-bold mb-1">Admin Sign In</h1>
+            <p class="text-body-secondary small mb-0">Enter your credentials to manage products</p>
+          </div>
+
+          <div id="loginError" class="alert alert-danger d-none" role="alert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                name="username"
+                autocomplete="username"
+                required
+                autofocus
+                maxlength="80"
+                placeholder="Enter username"
+              >
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required
+                maxlength="200"
+                placeholder="Enter password"
+              >
+            </div>
+            <button id="loginSubmitBtn" type="submit" class="btn btn-primary w-100">
+              <span id="loginSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+              <span id="loginBtnText">Sign In</span>
+            </button>
+          </form>
+        </div>
+        <div class="card-footer text-center bg-body-secondary py-3">
+          <small class="text-body-secondary">Authorized administrator access only. No public sign-up.</small>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top bg-body py-3 text-center">
+    <div class="container">
+      <small class="text-body-secondary">
+        Product Inventory System &mdash; Developed by Raza Ahmad (24L-0006), BS Computer Science, FAST-NUCES Lahore
+      </small>
+    </div>
+  </footer>
+
+  <script src="/vendor/jquery.min.js"></script>
+  <script src="/vendor/bootstrap.bundle.min.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
