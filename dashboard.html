@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Inventory System</title>
+  <link rel="stylesheet" href="/lib/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/lib/vendor/dataTables.bootstrap5.min.css">
+</head>
+<body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+  <div id="authLoading" class="min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="text-center">
+      <div class="spinner-border text-primary mb-2" role="status" aria-hidden="true"></div>
+      <div class="text-body-secondary small">Verifying session...</div>
+    </div>
+  </div>
+
+  <div id="appShell" class="d-none flex-grow-1 d-flex flex-column">
+    <nav class="navbar navbar-expand-lg border-bottom bg-body d-print-none">
+      <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand fw-bold mb-0 text-decoration-none" href="/">Product Inventory System</a>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="badge text-bg-secondary py-2 px-3" id="currentUserBadge">Admin</span>
+          <a href="/" class="btn btn-outline-primary btn-sm">Public Inventory</a>
+          <button id="themeToggleBtn" type="button" class="btn btn-outline-secondary btn-sm">
+            <span id="themeToggleLabel">Dark Mode</span>
+          </button>
+          <button id="logoutBtn" type="button" class="btn btn-outline-danger btn-sm">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+      <div class="d-none d-print-block mb-3">
+        <h1 class="h3 fw-bold mb-1">Product Inventory System</h1>
+        <p class="text-body-secondary small mb-0">
+          Developed by Raza Ahmad (24L-0006), BS Computer Science, FAST-NUCES Lahore
+        </p>
+      </div>
+
+      <div id="pageAlert" class="alert d-none d-print-none" role="alert"></div>
+
+      <!-- Summary Cards -->
+      <section class="row g-3 mb-4" aria-label="Inventory Summary">
+        <div class="col-6 col-xl-3">
+          <div class="card border shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-body-secondary small fw-semibold text-uppercase">Total Products</div>
+              <div id="statTotalProducts" class="fs-3 fw-bold mt-1">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="card border shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-body-secondary small fw-semibold text-uppercase">Total Stock Units</div>
+              <div id="statTotalUnits" class="fs-3 fw-bold mt-1">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="card border shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-body-secondary small fw-semibold text-uppercase">Inventory Value</div>
+              <div id="statTotalValue" class="fs-3 fw-bold text-success mt-1">$0.00</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="card border shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-body-secondary small fw-semibold text-uppercase">Stock Alerts</div>
+              <div id="statAlerts" class="fs-3 fw-bold text-warning mt-1">0</div>
+              <div class="text-body-secondary small">Low Stock &amp; Out of Stock</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toolbar: Status Filters & Actions -->
+      <section class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 d-print-none" aria-label="Table Controls">
+        <div class="btn-group flex-wrap" role="group" aria-label="Status Filter" id="statusFilterGroup">
+          <button type="button" class="btn btn-sm btn-primary active" data-status="All">All</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-status="In Stock">In Stock</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-status="Low Stock">Low Stock</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-status="Out of Stock">Out of Stock</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-status="Discontinued">Discontinued</button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button id="addProductBtn" type="button" class="btn btn-primary btn-sm">+ Add Product</button>
+          <button id="exportCsvBtn" type="button" class="btn btn-outline-success btn-sm">Export CSV</button>
+          <button id="printBtn" type="button" class="btn btn-outline-secondary btn-sm">Print</button>
+        </div>
+      </section>
+
+      <!-- Main Table Card -->
+      <section class="card border shadow-sm">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table id="productsTable" class="table table-striped table-hover align-middle w-100">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>SKU</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Brand</th>
+                  <th>Unit Price</th>
+                  <th>Qty</th>
+                  <th>Reorder</th>
+                  <th>Supplier</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th class="d-print-none">Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top bg-body py-3 text-center mt-auto">
+      <div class="container">
+        <small class="text-body-secondary">
+          Product Inventory System &mdash; Developed by Raza Ahmad (24L-0006), BS Computer Science, FAST-NUCES Lahore
+        </small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Larger Image Modal -->
+  <div class="modal fade d-print-none" id="imageModal" tabindex="-1" aria-labelledby="imageModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 mb-0" id="imageModalTitle">Product Image</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="imageModalImg" src="" alt="Product preview" class="img-fluid rounded border mb-2">
+          <div id="imageModalMeta" class="text-body-secondary small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Product Details Modal -->
+  <div class="modal fade d-print-none" id="viewModal" tabindex="-1" aria-labelledby="viewModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 mb-0" id="viewModalTitle">Product Details</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 align-items-start">
+            <div class="col-12 col-md-4 text-center">
+              <img id="viewImage" src="" alt="Product image" class="img-thumbnail img-fluid rounded">
+            </div>
+            <div class="col-12 col-md-8">
+              <dl class="row mb-0">
+                <dt class="col-sm-4">SKU</dt>
+                <dd class="col-sm-8" id="viewSku"></dd>
+                <dt class="col-sm-4">Product Name</dt>
+                <dd class="col-sm-8" id="viewName"></dd>
+                <dt class="col-sm-4">Category</dt>
+                <dd class="col-sm-8" id="viewCategory"></dd>
+                <dt class="col-sm-4">Brand</dt>
+                <dd class="col-sm-8" id="viewBrand"></dd>
+                <dt class="col-sm-4">Unit Price</dt>
+                <dd class="col-sm-8" id="viewPrice"></dd>
+                <dt class="col-sm-4">Quantity</dt>
+                <dd class="col-sm-8" id="viewQuantity"></dd>
+                <dt class="col-sm-4">Reorder Level</dt>
+                <dd class="col-sm-8" id="viewReorder"></dd>
+                <dt class="col-sm-4">Supplier</dt>
+                <dd class="col-sm-8" id="viewSupplier"></dd>
+                <dt class="col-sm-4">Location</dt>
+                <dd class="col-sm-8" id="viewLocation"></dd>
+                <dt class="col-sm-4">Status</dt>
+                <dd class="col-sm-8" id="viewStatus"></dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal fade d-print-none" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="productForm" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0" id="productModalTitle">Add Product</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="formErrorAlert" class="alert alert-danger d-none" role="alert"></div>
+            <input type="hidden" id="productId" value="">
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="fieldSku" class="form-label">SKU <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="fieldSku" required maxlength="40" placeholder="e.g. SKU-1001">
+                <div class="form-text">Letters, numbers, - or _</div>
+              </div>
+              <div class="col-md-8">
+                <label for="fieldName" class="form-label">Product Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="fieldName" required maxlength="150" placeholder="e.g. Mechanical Keyboard">
+              </div>
+
+              <div class="col-md-4">
+                <label for="fieldCategory" class="form-label">Category <span class="text-danger">*</span></label>
+                <select class="form-select" id="fieldCategory" required>
+                  <option value="">Select category...</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Peripherals">Peripherals</option>
+                  <option value="Networking">Networking</option>
+                  <option value="Storage">Storage</option>
+                  <option value="Furniture">Furniture</option>
+                  <option value="Office Supplies">Office Supplies</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="fieldBrand" class="form-label">Brand <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="fieldBrand" required maxlength="100" placeholder="e.g. Logitech">
+              </div>
+              <div class="col-md-4">
+                <label for="fieldStatus" class="form-label">Status <span class="text-danger">*</span></label>
+                <select class="form-select" id="fieldStatus" required>
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                  <option value="Discontinued">Discontinued</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="fieldPrice" class="form-label">Unit Price ($) <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="fieldPrice" required min="0" max="9999999.99" step="0.01" placeholder="0.00">
+              </div>
+              <div class="col-md-4">
+                <label for="fieldQuantity" class="form-label">Quantity <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="fieldQuantity" required min="0" max="1000000" step="1" placeholder="0">
+              </div>
+              <div class="col-md-4">
+                <label for="fieldReorder" class="form-label">Reorder Level <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="fieldReorder" required min="0" max="1000000" step="1" placeholder="5">
+              </div>
+
+              <div class="col-md-6">
+                <label for="fieldSupplier" class="form-label">Supplier <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="fieldSupplier" required maxlength="120" placeholder="e.g. TechSource Distributors">
+              </div>
+              <div class="col-md-6">
+                <label for="fieldLocation" class="form-label">Warehouse Location <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="fieldLocation" required maxlength="80" placeholder="e.g. Aisle B-12">
+              </div>
+
+              <div class="col-12">
+                <label for="productImageInput" class="form-label">
+                  Product Image (JPG, PNG, or WebP — auto-resized under 500 KB)
+                  <span id="imageRequiredStar" class="text-danger">*</span>
+                </label>
+                <input
+                  type="file"
+                  class="form-control"
+                  id="productImageInput"
+                  accept="image/jpeg,image/png,image/webp"
+                >
+                <div id="imageHelpText" class="form-text">
+                  Accepted formats: JPG, PNG, WebP. Large images are automatically resized in your browser before upload.
+                </div>
+                <div class="mt-2 d-flex align-items-center gap-3">
+                  <img id="imagePreview" src="" alt="Preview" width="120" height="120" class="img-thumbnail object-fit-cover d-none">
+                  <div id="imageInfo" class="small text-body-secondary"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button id="saveProductBtn" type="submit" class="btn btn-primary">
+              <span id="saveSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+              <span id="saveBtnText">Save Product</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade d-print-none" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 mb-0 text-danger" id="deleteModalTitle">Confirm Delete</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-1">Are you sure you want to delete this product?</p>
+          <p class="fw-semibold mb-0" id="deleteProductLabel"></p>
+          <small class="text-body-secondary">This action permanently removes the record and its image from the database.</small>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="confirmDeleteBtn" type="button" class="btn btn-danger">
+            <span id="deleteSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/lib/vendor/jquery.min.js"></script>
+  <script src="/lib/vendor/bootstrap.bundle.min.js"></script>
+  <script src="/lib/vendor/dataTables.min.js"></script>
+  <script src="/lib/vendor/dataTables.bootstrap5.min.js"></script>
+  <script src="/lib/js/theme.js"></script>
+  <script src="/lib/js/app.js"></script>
+</body>
+</html>
