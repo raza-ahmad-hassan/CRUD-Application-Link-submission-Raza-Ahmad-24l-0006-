@@ -8,6 +8,7 @@ $(function () {
   var pendingDeleteId = null;
   var processedImageDataUrl = null;
   var isProcessingImage = false;
+  var csrfToken = '';
 
   var imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
   var viewModal = new bootstrap.Modal(document.getElementById('viewModal'));
@@ -245,7 +246,7 @@ $(function () {
 
   function loadProducts() {
     return $.ajax({
-      url: '/api/products',
+      url: '/api/products.php',
       method: 'GET',
       dataType: 'json',
     })
@@ -496,11 +497,12 @@ $(function () {
     $('#saveSpinner').removeClass('d-none');
 
     $.ajax({
-      url: isEdit ? '/api/products/' + encodeURIComponent(id) : '/api/products',
+      url: '/api/products.php',
       method: isEdit ? 'PUT' : 'POST',
       contentType: 'application/json',
       dataType: 'json',
-      data: JSON.stringify(payload),
+      headers: { 'X-CSRF-Token': csrfToken },
+      data: JSON.stringify(isEdit ? $.extend({ id: Number(id) }, payload) : payload),
     })
       .done(function () {
         productModal.hide();
@@ -526,9 +528,10 @@ $(function () {
     $('#deleteSpinner').removeClass('d-none');
 
     $.ajax({
-      url: '/api/products/' + encodeURIComponent(targetId),
+      url: '/api/products.php?id=' + encodeURIComponent(targetId),
       method: 'DELETE',
       dataType: 'json',
+      headers: { 'X-CSRF-Token': csrfToken },
     })
       .done(function () {
         deleteModal.hide();
@@ -550,9 +553,10 @@ $(function () {
 
   $('#logoutBtn').on('click', function () {
     $.ajax({
-      url: '/api/auth/logout',
+      url: '/api/logout.php',
       method: 'POST',
       dataType: 'json',
+      headers: { 'X-CSRF-Token': csrfToken },
     }).always(function () {
       window.location.replace('/login.html');
     });
@@ -560,12 +564,17 @@ $(function () {
 
   // Bootstrap app after verifying session
   $.ajax({
-    url: '/api/auth/me',
+    url: '/api/session.php',
     method: 'GET',
     dataType: 'json',
   })
     .done(function (res) {
-      var user = (res && res.user) || {};
+      if (!res || !res.authenticated) {
+        window.location.replace('/login.html');
+        return;
+      }
+      csrfToken = res.csrf_token || '';
+      var user = res.user || {};
       var label = user.fullName ? user.fullName + ' (' + user.username + ')' : user.username || 'Admin';
       $('#currentUserBadge').text(label);
       $('#authLoading').addClass('d-none');

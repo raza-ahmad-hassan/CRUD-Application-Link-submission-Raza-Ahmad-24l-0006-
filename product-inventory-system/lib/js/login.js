@@ -16,11 +16,13 @@ $(function () {
   }
 
   $.ajax({
-    url: '/api/auth/me',
+    url: '/api/session.php',
     method: 'GET',
     dataType: 'json',
-  }).done(function () {
-    window.location.replace('/');
+  }).done(function (res) {
+    if (res && res.authenticated) {
+      window.location.replace('/dashboard.html');
+    }
   });
 
   $form.on('submit', function (e) {
@@ -37,14 +39,14 @@ $(function () {
 
     setLoading(true);
     $.ajax({
-      url: '/api/auth/login',
+      url: '/api/login.php',
       method: 'POST',
       contentType: 'application/json',
       dataType: 'json',
       data: JSON.stringify({ username: username, password: password }),
     })
       .done(function () {
-        window.location.replace('/');
+        window.location.replace('/dashboard.html');
       })
       .fail(function (xhr) {
         var msg = 'Invalid username or password.';

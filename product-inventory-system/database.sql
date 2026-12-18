@@ -8,17 +8,7 @@
 --   only accepts one command per execution.
 -- ============================================================================
 
--- [1] Create admin users table (passwords stored ONLY as bcrypt hashes)
-CREATE TABLE IF NOT EXISTS users (
-  id SERIAL PRIMARY KEY,
-  username VARCHAR(80) UNIQUE NOT NULL,
-  password_hash VARCHAR(255) NOT NULL,
-  full_name VARCHAR(120) NOT NULL,
-  role VARCHAR(30) NOT NULL DEFAULT 'admin',
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
--- [2] Create products table (10 domain fields + image_mime + image_data)
+-- [1] Create products table (10 domain fields + image_mime + image_data)
 CREATE TABLE IF NOT EXISTS products (
   id SERIAL PRIMARY KEY,
   sku VARCHAR(40) UNIQUE NOT NULL,
@@ -37,10 +27,10 @@ CREATE TABLE IF NOT EXISTS products (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- [3] Create index on status for fast filtering
+-- [2] Create index on status for fast filtering
 CREATE INDEX IF NOT EXISTS idx_products_status ON products (status);
 
--- [4] Insert 8 sample products with real 64x64 PNG placeholder images
+-- [3] Insert 8 sample products with real 64x64 PNG placeholder images
 INSERT INTO products (sku, name, category, brand, unit_price, quantity, reorder_level, supplier, warehouse_location, status, image_mime, image_data)
 VALUES ('SKU-1001', 'ProBook 14 Laptop', 'Electronics', 'HP', 899.99, 18, 5, 'TechSource Distributors', 'Aisle A-01', 'In Stock', 'image/png', decode('iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAbElEQVR4nO3PwQmAMAAEwTRjZZZtB9qD+PYfWCMD+z5uxnHeSzfyBwD1g5mAbb+WCKAOoA6gDqAOoA6gDuA9MSsAAAAAAAAAAAAAAAAAAAAAAAAAgK8D2gDqAOoA6gDqAOoA6v4LWDGAuuUBD7N/IuF6XF2pAAAAAElFTkSuQmCC', 'base64'))
 ON CONFLICT (sku) DO NOTHING;
