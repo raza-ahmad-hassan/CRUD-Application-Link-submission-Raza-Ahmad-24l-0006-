@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the public product inventory and current stock information.">
+  <title>Product Inventory</title>
+  <link rel="stylesheet" href="/lib/vendor/bootstrap.min.css">
+</head>
+<body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+  <nav class="navbar border-bottom bg-body">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand fw-bold mb-0" href="/">Product Inventory</a>
+      <div class="d-flex align-items-center gap-2">
+        <button id="themeToggleBtn" type="button" class="btn btn-outline-secondary btn-sm">
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+        <a href="/login.html" class="btn btn-primary btn-sm">Admin Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+    <header class="mb-4">
+      <h1 class="h2 fw-bold mb-1">Inventory</h1>
+      <p class="text-body-secondary mb-0">Browse current products and stock information.</p>
+    </header>
+
+    <div id="loadError" class="alert alert-danger d-none" role="alert"></div>
+    <section class="row g-3 mb-4" aria-label="Inventory summary">
+      <div class="col-6 col-lg-4">
+        <div class="card shadow-sm h-100"><div class="card-body">
+          <div class="small text-body-secondary text-uppercase fw-semibold">Products</div>
+          <div id="totalProducts" class="fs-3 fw-bold">—</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-lg-4">
+        <div class="card shadow-sm h-100"><div class="card-body">
+          <div class="small text-body-secondary text-uppercase fw-semibold">Stock Units</div>
+          <div id="totalUnits" class="fs-3 fw-bold">—</div>
+        </div></div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="card shadow-sm h-100"><div class="card-body">
+          <div class="small text-body-secondary text-uppercase fw-semibold">Stock Alerts</div>
+          <div id="stockAlerts" class="fs-3 fw-bold text-warning">—</div>
+          <div class="small text-body-secondary">Low or out of stock</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm">
+      <div class="card-header bg-body d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <h2 class="h5 mb-0">Product Records</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <label class="visually-hidden" for="searchProducts">Search products</label>
+          <input id="searchProducts" class="form-control form-control-sm" type="search" placeholder="Search inventory">
+          <label class="visually-hidden" for="filterStatus">Filter by stock status</label>
+          <select id="filterStatus" class="form-select form-select-sm">
+            <option value="All">All statuses</option>
+            <option value="In Stock">In Stock</option>
+            <option value="Low Stock">Low Stock</option>
+            <option value="Out of Stock">Out of Stock</option>
+            <option value="Discontinued">Discontinued</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Image</th>
+                <th scope="col">SKU</th>
+                <th scope="col">Product</th>
+                <th scope="col">Category</th>
+                <th scope="col">Brand</th>
+                <th scope="col">Price</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Reorder</th>
+                <th scope="col">Supplier</th>
+                <th scope="col">Location</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody">
+              <tr><td colspan="11" class="text-center text-body-secondary py-4">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="recordCount" class="small text-body-secondary mt-3 mb-0" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-top bg-body py-3 text-center mt-auto">
+    <small class="text-body-secondary">Product Inventory System</small>
+  </footer>
+
+  <script src="/lib/vendor/jquery.min.js"></script>
+  <script src="/lib/vendor/bootstrap.bundle.min.js"></script>
+  <script src="/lib/js/theme.js"></script>
+  <script src="/lib/js/home.js"></script>
+</body>
+</html>
+=======
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the public product inventory and current stock information.">
+  <title>Product Inventory</title>
+  <link rel="stylesheet" href="/lib/vendor/bootstrap.min.css">
+</head>
+<body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+  <nav class="navbar border-bottom bg-body">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand fw-bold mb-0" href="/">Product Inventory</a>
+      <div class="d-flex align-items-center gap-2">
+        <button id="themeToggleBtn" type="button" class="btn btn-outline-secondary btn-sm">
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+        <a href="/login.html" class="btn btn-primary btn-sm">Admin Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+    <header class="mb-4">
+      <h1 class="h2 fw-bold mb-1">Inventory</h1>
+      <p class="text-body-secondary mb-0">Browse current products and stock information.</p>
+    </header>
+
+    <div id="loadError" class="alert alert-danger d-none" role="alert"></div>
+    <section class="row g-3 mb-4" aria-label="Inventory summary">
+      <div class="col-6 col-lg-4">
+        <div class="card shadow-sm h-100"><div class="card-body">
+          <div class="small text-body-secondary text-uppercase fw-semibold">Products</div>
+          <div id="totalProducts" class="fs-3 fw-bold">—</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-lg-4">
+        <div class="card shadow-sm h-100"><div class="card-body">
+          <div class="small text-body-secondary text-uppercase fw-semibold">Stock Units</div>
+          <div id="totalUnits" class="fs-3 fw-bold">—</div>
+        </div></div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="card shadow-sm h-100"><div class="card-body">
+          <div class="small text-body-secondary text-uppercase fw-semibold">Stock Alerts</div>
+          <div id="stockAlerts" class="fs-3 fw-bold text-warning">—</div>
+          <div class="small text-body-secondary">Low or out of stock</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm">
+      <div class="card-header bg-body d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <h2 class="h5 mb-0">Product Records</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <label class="visually-hidden" for="searchProducts">Search products</label>
+          <input id="searchProducts" class="form-control form-control-sm" type="search" placeholder="Search inventory">
+          <label class="visually-hidden" for="filterStatus">Filter by stock status</label>
+          <select id="filterStatus" class="form-select form-select-sm">
+            <option value="All">All statuses</option>
+            <option value="In Stock">In Stock</option>
+            <option value="Low Stock">Low Stock</option>
+            <option value="Out of Stock">Out of Stock</option>
+            <option value="Discontinued">Discontinued</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Image</th>
+                <th scope="col">SKU</th>
+                <th scope="col">Product</th>
+                <th scope="col">Category</th>
+                <th scope="col">Brand</th>
+                <th scope="col">Price</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Reorder</th>
+                <th scope="col">Supplier</th>
+                <th scope="col">Location</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody">
+              <tr><td colspan="11" class="text-center text-body-secondary py-4">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="recordCount" class="small text-body-secondary mt-3 mb-0" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-top bg-body py-3 text-center mt-auto">
+    <small class="text-body-secondary">Product Inventory System</small>
+  </footer>
+
+  <script src="/lib/vendor/jquery.min.js"></script>
+  <script src="/lib/vendor/bootstrap.bundle.min.js"></script>
+  <script src="/lib/js/theme.js"></script>
+  <script src="/lib/js/home.js"></script>
+</body>
+</html>
